@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-rule: #E4E2DC;
+  --color-ink: #141923;
+  --color-slate: #525B69;
+  --color-navy: #183153;
+  --color-navy-hover: #10223B;
+  --color-crimson: #8C2D2D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 0.86;
+  float: left;
+  margin-right: 0.6rem;
+  margin-top: 0.25rem;
+  color: #183153;
+  font-weight: 500;
+}

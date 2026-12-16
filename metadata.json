@@ -1,0 +1,6 @@
+{
+  "name": "Cultural Bridge Global",
+  "description": "Transatlantic editorial publication and digital marketing studio connecting culture, travel, lifestyle, education, and business across the United Kingdom and United States.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
