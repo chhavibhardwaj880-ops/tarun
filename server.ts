@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -753,6 +754,10 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok', service: 'cultural-bridge-global' });
+});
+
 async function startServer() {
   if (!isProduction) {
     const vite = await createViteServer({
@@ -761,7 +766,9 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
+    const localDist = path.resolve(__dirname, 'dist');
+    const parentDist = path.resolve(__dirname, '../dist');
+    const distPath = fs.existsSync(localDist) ? localDist : parentDist;
     app.use(express.static(distPath));
     app.use('/src/assets', express.static(path.resolve(distPath, 'src/assets')));
     app.get('*', (_req: Request, res: Response) => {
