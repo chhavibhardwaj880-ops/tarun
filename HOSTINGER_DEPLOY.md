@@ -12,7 +12,7 @@ Use this option if your Hostinger plan includes **Node.js Web Apps** in hPanel.
 
 1. **Upload the project** (via GitHub repository or ZIP upload without `node_modules`).
 2. **Set build settings in hPanel → Websites → Node.js App:**
-   - **Node.js version:** `20.x` or `22.x`
+   - **Node.js version:** `24.x` (`>=24.12.0`, required by `@firebase/ai`)
    - **Install command:** `npm install`
    - **Build command:** `npm run build:hostinger`
    - **Start command:** `npm run start:hostinger`
